@@ -2,8 +2,8 @@ package com.fefeu.pedidos.dto;
 
 import java.io.Serializable;
 
-import javax.validation.constraints.Email;
-import javax.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotEmpty;
 
 import org.hibernate.validator.constraints.Length;
 
@@ -13,31 +13,31 @@ import com.fefeu.pedidos.services.validation.ClienteInsert;
 public class ClienteNewDTO implements Serializable{
 	private static final long serialVersionUID = 1L;
 
-	@NotEmpty(message="Preenchimento Obrigatório")
+	@NotEmpty(message="Preenchimento ObrigatÃ³rio")
 	@Length(min=5, max=120, message="O tamamnho deve ser entre 5 e 120 caracteres")
 	private String nome;
 	
-	@NotEmpty(message="Preenchimento Obrigatório")
-	@Email(message="Email inválido")
+	@NotEmpty(message="Preenchimento ObrigatÃ³rio")
+	@Email(message="Email invÃ¡lido")
 	private String email;
 	
-	@NotEmpty(message="Preenchimento Obrigatório")
+	@NotEmpty(message="Preenchimento ObrigatÃ³rio")
 	private String cpfOuCnpj;
 	private Integer tipo;
 
 	
-	@NotEmpty(message="Preenchimento Obrigatório")
+	@NotEmpty(message="Preenchimento ObrigatÃ³rio")
 	private String logradouro;
 	
-	@NotEmpty(message="Preenchimento Obrigatório")
+	@NotEmpty(message="Preenchimento ObrigatÃ³rio")
 	private String numero;
 	private String complemento;
 	private String bairro;
 	
-	@NotEmpty(message="Preenchimento Obrigatório")
+	@NotEmpty(message="Preenchimento ObrigatÃ³rio")
 	private String cep;
 	
-	@NotEmpty(message="Preenchimento Obrigatório")
+	@NotEmpty(message="Preenchimento ObrigatÃ³rio")
 	private String telefone1;
 	private String telefone2;
 	private String telefone3;

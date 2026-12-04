@@ -10,9 +10,9 @@ A Java backend learning project exploring the foundations of REST APIs, persiste
 
 Based on the repository's `pom.xml`:
 
-- Java 17 and Spring Boot 2.7.18 (migration bridge to Spring Boot 3)
+- Java 17 and Spring Boot 3.5.16
 - Spring Web and Spring Data JPA
-- Spring Security and `jjwt` 0.7.0
+- Spring Security 6
 - H2 and MySQL JDBC driver
 - Spring Mail and Thymeleaf
 - Maven and Spring Boot Maven Plugin
@@ -60,7 +60,7 @@ This command invokes the Maven test phase; passing tests and coverage have not b
 
 ## Maintenance notes
 
-Spring Boot 2.7.18 is being used as a temporary migration bridge before Spring Boot 3. The JWT dependency remains legacy. Before deploying or using this as a template for new applications, review dependency security, authentication configuration, database initialization and environment-specific secrets.
+Spring Boot 3.5.16 is current in this modernization branch. JWT authentication is not currently implemented; before deploying or using this as a template for new applications, review dependency security, authentication configuration, database initialization and environment-specific secrets.
 
 ## About
 

@@ -4,8 +4,8 @@ import java.io.Serializable;
 import java.text.NumberFormat;
 import java.util.Locale;
 
-import javax.persistence.EmbeddedId;
-import javax.persistence.Entity;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
@@ -120,7 +120,7 @@ public class ItemPedido implements Serializable{
 		builder.append(getProduto().getNome());
 		builder.append(", Qte: ");
 		builder.append(getQuantidade());
-		builder.append(", Preço unitário: ");
+		builder.append(", PreÃ§o unitÃ¡rio: ");
 		builder.append(nf.format(getPreco()));
 		builder.append(", Subtotal: ");
 		builder.append(nf.format(getSubTotal()));

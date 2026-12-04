@@ -4,9 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.validation.ConstraintValidator;
-import javax.validation.ConstraintValidatorContext;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.ConstraintValidator;
+import jakarta.validation.ConstraintValidatorContext;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.servlet.HandlerMapping;
@@ -39,7 +39,7 @@ public class ClienteUpdateValidator implements ConstraintValidator<ClienteUpdate
 				
 		Cliente aux = repo.findByEmail(objDto.getEmail());
 		if(aux != null && !aux.getId().equals(uriId)) {
-			list.add(new FieldMessage("email", "Email já existente"));
+			list.add(new FieldMessage("email", "Email jÃ¡ existente"));
 		}
 		
 		for (FieldMessage e : list) {
