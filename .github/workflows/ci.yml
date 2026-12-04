@@ -2,7 +2,10 @@ name: CI
 
 on:
   push:
-    branches: [ master, modernizacao-oasis ]
+    branches:
+      - master
+      - modernizacao-oasis
+      - 'modernizacao/**'
   pull_request:
 
 jobs:
@@ -17,7 +20,7 @@ jobs:
         uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '8'
+          java-version: '17'
           cache: maven
 
       - name: Run tests
