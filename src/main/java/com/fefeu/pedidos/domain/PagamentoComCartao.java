@@ -1,6 +1,6 @@
 package com.fefeu.pedidos.domain;
 
-import javax.persistence.Entity;
+import jakarta.persistence.Entity;
 
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.fefeu.pedidos.domain.enums.EstadoPagamento;

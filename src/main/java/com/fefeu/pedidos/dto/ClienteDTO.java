@@ -2,8 +2,8 @@ package com.fefeu.pedidos.dto;
 
 import java.io.Serializable;
 
-import javax.validation.constraints.Email;
-import javax.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotEmpty;
 
 import org.hibernate.validator.constraints.Length;
 
@@ -16,12 +16,12 @@ public class ClienteDTO implements Serializable{
 	
 	private Integer id;
 	
-	@NotEmpty(message="Preenchimento Obrigatório")
+	@NotEmpty(message="Preenchimento ObrigatÃ³rio")
 	@Length(min=5, max=120, message="O tamamnho deve ser entre 5 e 120 caracteres")
 	private String nome;
 	
-	@NotEmpty(message="Preenchimento Obrigatório")
-	@Email(message="Email inválido")
+	@NotEmpty(message="Preenchimento ObrigatÃ³rio")
+	@Email(message="Email invÃ¡lido")
 	private String email;
 	
 	public ClienteDTO() {

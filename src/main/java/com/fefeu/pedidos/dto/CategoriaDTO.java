@@ -2,7 +2,7 @@ package com.fefeu.pedidos.dto;
 
 import java.io.Serializable;
 
-import javax.validation.constraints.NotEmpty;
+import jakarta.validation.constraints.NotEmpty;
 
 import org.hibernate.validator.constraints.Length;
 
@@ -13,7 +13,7 @@ public class CategoriaDTO implements Serializable{
 	
 	private Integer id;
 	
-	@NotEmpty(message="Preenchimento Obrigatório")
+	@NotEmpty(message="Preenchimento ObrigatÃ³rio")
 	@Length(min=5, max=80, message="O tamamnho deve ser entre 5 e 80 caracteres")
 	private String nome;
 
