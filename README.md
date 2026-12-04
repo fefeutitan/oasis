@@ -10,7 +10,7 @@ A Java backend learning project exploring the foundations of REST APIs, persiste
 
 Based on the repository's `pom.xml`:
 
-- Java 8 and Spring Boot 2.0.2.RELEASE
+- Java 17 and Spring Boot 2.7.18 (migration bridge to Spring Boot 3)
 - Spring Web and Spring Data JPA
 - Spring Security and `jjwt` 0.7.0
 - H2 and MySQL JDBC driver
@@ -48,7 +48,7 @@ The default `test` profile uses H2. To select the MySQL development profile expl
 mvn spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 
-Application startup has **not** been verified as part of this documentation update. Depending on the code path, e-mail functionality may require additional SMTP settings. Do not assume the H2 console or application endpoints are suitable for public exposure.
+Application startup and the test suite are verified on the Java 17 migration branch. Depending on the code path, e-mail functionality may require additional SMTP settings. Do not assume the H2 console or application endpoints are suitable for public exposure.
 
 ## Tests
 
@@ -60,7 +60,7 @@ This command invokes the Maven test phase; passing tests and coverage have not b
 
 ## Maintenance notes
 
-Spring Boot 2.0.2 and the JWT dependency are legacy versions. Before deploying or using this as a template for new applications, review dependency security, authentication configuration, database initialization and environment-specific secrets.
+Spring Boot 2.7.18 is being used as a temporary migration bridge before Spring Boot 3. The JWT dependency remains legacy. Before deploying or using this as a template for new applications, review dependency security, authentication configuration, database initialization and environment-specific secrets.
 
 ## About
 
