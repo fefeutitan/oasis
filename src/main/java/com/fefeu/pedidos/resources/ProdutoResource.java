@@ -26,9 +26,9 @@ public class ProdutoResource {
 	}
 	
 	@RequestMapping(value="/{id}", method=RequestMethod.GET)
-	public ResponseEntity<Produto> find(@PathVariable Integer id) {
+	public ResponseEntity<ProdutoDTO> find(@PathVariable Integer id) {
 		Produto obj = service.find(id);
-		return ResponseEntity.ok(obj);
+		return ResponseEntity.ok(new ProdutoDTO(obj));
 	}
 	
 	@RequestMapping(method=RequestMethod.GET)

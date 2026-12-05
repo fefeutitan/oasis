@@ -24,7 +24,8 @@ class ProdutoResourceIntegrationTests {
 		mockMvc.perform(get("/produtos/1"))
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.nome").value("Computador"))
-				.andExpect(jsonPath("$.preco").value(2000.0));
+				.andExpect(jsonPath("$.preco").value(2000.0))
+				.andExpect(jsonPath("$.categorias").doesNotExist());
 	}
 
 	@Test

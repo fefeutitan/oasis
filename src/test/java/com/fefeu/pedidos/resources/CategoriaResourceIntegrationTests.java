@@ -33,4 +33,12 @@ public class CategoriaResourceIntegrationTests {
 				.andExpect(status().isOk())
 				.andExpect(jsonPath("$.totalElements").value(7));
 	}
+
+	@Test
+	public void shouldFindCategoryAsDtoWithoutAuthentication() throws Exception {
+		mockMvc.perform(get("/categorias/1"))
+				.andExpect(status().isOk())
+				.andExpect(jsonPath("$.nome").value("Informática"))
+				.andExpect(jsonPath("$.produtos").doesNotExist());
+	}
 }
