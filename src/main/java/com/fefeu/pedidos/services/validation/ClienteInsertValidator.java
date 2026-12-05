@@ -6,7 +6,6 @@ import java.util.List;
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 
-import org.springframework.beans.factory.annotation.Autowired;
 
 import com.fefeu.pedidos.domain.Cliente;
 import com.fefeu.pedidos.domain.enums.TipoCliente;
@@ -17,8 +16,11 @@ import com.fefeu.pedidos.services.validation.utils.BR;
 
 public class ClienteInsertValidator implements ConstraintValidator<ClienteInsert, ClienteNewDTO> {
 	
-	@Autowired
-	private ClienteRepository repo;
+	private final ClienteRepository repo;
+
+	public ClienteInsertValidator(ClienteRepository repo) {
+		this.repo = repo;
+	}
 	
 	@Override
 	public void initialize(ClienteInsert ann) {

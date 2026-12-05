@@ -8,7 +8,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.servlet.HandlerMapping;
 
 import com.fefeu.pedidos.domain.Cliente;
@@ -18,11 +17,13 @@ import com.fefeu.pedidos.resources.exceptions.FieldMessage;
 
 public class ClienteUpdateValidator implements ConstraintValidator<ClienteUpdate, ClienteDTO> {
 	
-	@Autowired
-	private HttpServletRequest request;
-	
-	@Autowired
-	private ClienteRepository repo;
+	private final HttpServletRequest request;
+	private final ClienteRepository repo;
+
+	public ClienteUpdateValidator(HttpServletRequest request, ClienteRepository repo) {
+		this.request = request;
+		this.repo = repo;
+	}
 	
 	@Override
 	public void initialize(ClienteUpdate ann) {

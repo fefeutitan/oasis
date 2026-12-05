@@ -6,7 +6,6 @@ import java.util.stream.Collectors;
 
 import jakarta.validation.Valid;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -26,8 +25,11 @@ import com.fefeu.pedidos.services.ClienteService;
 @RequestMapping(value="/clientes")
 public class ClienteResource {
 	
-	@Autowired
-	private ClienteService service;
+	private final ClienteService service;
+
+	public ClienteResource(ClienteService service) {
+		this.service = service;
+	}
 	
 	@RequestMapping(value="/{id}", method=RequestMethod.GET)
 	public ResponseEntity<Cliente> find(@PathVariable Integer id) {

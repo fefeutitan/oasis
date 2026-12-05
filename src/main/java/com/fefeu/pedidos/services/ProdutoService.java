@@ -3,7 +3,6 @@ package com.fefeu.pedidos.services;
 import java.util.List;
 import java.util.Optional;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort.Direction;
@@ -18,11 +17,13 @@ import com.fefeu.pedidos.services.exceptions.ObjectNotFoundException;
 @Service
 public class ProdutoService {
 	
-	@Autowired
-	private ProdutoRepository repo;
-	
-	@Autowired
-	private CategoriaRepository categoriaRepository;
+	private final ProdutoRepository repo;
+	private final CategoriaRepository categoriaRepository;
+
+	public ProdutoService(ProdutoRepository repo, CategoriaRepository categoriaRepository) {
+		this.repo = repo;
+		this.categoriaRepository = categoriaRepository;
+	}
 	
 	public Produto find(Integer id) {
 		Optional<Produto> obj = repo.findById(id);

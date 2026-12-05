@@ -5,7 +5,6 @@ import java.util.Date;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
@@ -20,11 +19,13 @@ public abstract class AbstractEmailService implements EmailService{
 	@Value("${default.sender}")
 	private String sender;
 	
-	@Autowired
-	private TemplateEngine templateEngine;
-	
-	@Autowired
-	private JavaMailSender javaMailSender;
+	private final TemplateEngine templateEngine;
+	private final JavaMailSender javaMailSender;
+
+	protected AbstractEmailService(TemplateEngine templateEngine, JavaMailSender javaMailSender) {
+		this.templateEngine = templateEngine;
+		this.javaMailSender = javaMailSender;
+	}
 	
 	@Override
 	public void sendOrderConfirmationEmail(Pedido obj) {

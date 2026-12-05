@@ -4,7 +4,6 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Arrays;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.fefeu.pedidos.domain.Categoria;
@@ -34,24 +33,31 @@ import com.fefeu.pedidos.repositories.ProdutoRepository;
 public class DBService {
 	
 
-	@Autowired
-	private CategoriaRepository categoriaRepository;
-	@Autowired
-	private ProdutoRepository produtoRepository;
-	@Autowired
-	private CidadeRepository cidadeRepository;
-	@Autowired
-	private EstadoRepository estadoRepository;
-	@Autowired
-	private ClienteRepository clienteRepository;
-	@Autowired
-	private EnderecoRepository enderecoRepository;
-	@Autowired
-	private PedidoRepository pedidoRepository;
-	@Autowired
-	private PagamentoRepository pagamentoRepository;
-	@Autowired
-	private ItemPedidoRepository itemPedidoRepository;
+	private final CategoriaRepository categoriaRepository;
+	private final ProdutoRepository produtoRepository;
+	private final CidadeRepository cidadeRepository;
+	private final EstadoRepository estadoRepository;
+	private final ClienteRepository clienteRepository;
+	private final EnderecoRepository enderecoRepository;
+	private final PedidoRepository pedidoRepository;
+	private final PagamentoRepository pagamentoRepository;
+	private final ItemPedidoRepository itemPedidoRepository;
+
+	public DBService(CategoriaRepository categoriaRepository, ProdutoRepository produtoRepository,
+			CidadeRepository cidadeRepository, EstadoRepository estadoRepository,
+			ClienteRepository clienteRepository, EnderecoRepository enderecoRepository,
+			PedidoRepository pedidoRepository, PagamentoRepository pagamentoRepository,
+			ItemPedidoRepository itemPedidoRepository) {
+		this.categoriaRepository = categoriaRepository;
+		this.produtoRepository = produtoRepository;
+		this.cidadeRepository = cidadeRepository;
+		this.estadoRepository = estadoRepository;
+		this.clienteRepository = clienteRepository;
+		this.enderecoRepository = enderecoRepository;
+		this.pedidoRepository = pedidoRepository;
+		this.pagamentoRepository = pagamentoRepository;
+		this.itemPedidoRepository = itemPedidoRepository;
+	}
 	
 	public void instantiateTestDatabase() throws ParseException {
 

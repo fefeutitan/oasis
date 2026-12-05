@@ -3,7 +3,6 @@ package com.fefeu.pedidos.services;
 import java.util.List;
 import java.util.Optional;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -19,8 +18,11 @@ import com.fefeu.pedidos.services.exceptions.ObjectNotFoundException;
 @Service
 public class CategoriaService {
 	
-	@Autowired
-	private CategoriaRepository repo;
+	private final CategoriaRepository repo;
+
+	public CategoriaService(CategoriaRepository repo) {
+		this.repo = repo;
+	}
 	
 	public Categoria find(Integer id) {
 		Optional<Categoria> obj = repo.findById(id);
