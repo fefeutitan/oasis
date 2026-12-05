@@ -14,6 +14,7 @@ import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import com.fefeu.pedidos.domain.Pedido;
 import com.fefeu.pedidos.dto.PedidoDTO;
+import com.fefeu.pedidos.dto.PedidoNewDTO;
 import com.fefeu.pedidos.services.PedidoService;
 
 @RestController
@@ -33,8 +34,8 @@ public class PedidoResource {
 	}
 	
 	@RequestMapping(method=RequestMethod.POST)
-	public ResponseEntity<Void> insert(@Valid @RequestBody Pedido obj){
-		obj = service.insert(obj);
+	public ResponseEntity<Void> insert(@Valid @RequestBody PedidoNewDTO objDto){
+		Pedido obj = service.insert(objDto);
 		URI uri = ServletUriComponentsBuilder.fromCurrentRequest()
 				.path("/{id}").buildAndExpand(obj.getId()).toUri();
 		return ResponseEntity.created(uri).build();
