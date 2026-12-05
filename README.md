@@ -33,7 +33,7 @@ Configuration files:
 
 ## Run locally
 
-Prerequisites: JDK 8 and Maven. For the `dev` profile, a local MySQL instance and a `curso_spring` database are also required.
+Prerequisites: JDK 17 and Maven. For the `dev` profile, a local MySQL instance and a `curso_spring` database are also required.
 
 ```bash
 git clone https://github.com/fefeutitan/pedidos.git
