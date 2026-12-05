@@ -17,6 +17,9 @@ public class URL {
 	}
 	
 	public static List<Integer> decodeIntList(String s){
+		if (s == null || s.isBlank()) {
+			return new ArrayList<>();
+		}
 		String[] vet = s.split(",");
 		List<Integer> list = new ArrayList<>();
 		for (int i=0; i<vet.length; i++) {
