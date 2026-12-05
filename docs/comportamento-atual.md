@@ -138,6 +138,8 @@ Não há dependência JJWT nem foram encontrados endpoints de login, filtro JWT,
 
 ## Persistência e modelo
 
+- `spring.jpa.open-in-view=false`, evitando manter a sessão JPA aberta durante a serialização das respostas HTTP.
+
 O modelo usa JPA com IDs inteiros e relacionamentos entre entidades:
 
 - `Cliente` possui endereços e pedidos.
