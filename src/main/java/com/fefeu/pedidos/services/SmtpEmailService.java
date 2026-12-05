@@ -4,20 +4,23 @@ import jakarta.mail.internet.MimeMessage;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.mail.MailSender;
 import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 
 public class SmtpEmailService extends AbstractEmailService {
 
-	@Autowired
-	private MailSender mailSender;
-
-	@Autowired
-	private JavaMailSender javaMailSender;
+	private final MailSender mailSender;
+	private final JavaMailSender javaMailSender;
 	
 	private static final Logger LOG = LoggerFactory.getLogger(SmtpEmailService.class);
+
+	public SmtpEmailService(MailSender mailSender, JavaMailSender javaMailSender,
+			org.thymeleaf.TemplateEngine templateEngine) {
+		super(templateEngine, javaMailSender);
+		this.mailSender = mailSender;
+		this.javaMailSender = javaMailSender;
+	}
 	
 	@Override
 	public void sendEmail(SimpleMailMessage msg) {

@@ -2,11 +2,13 @@ package com.fefeu.pedidos.config;
 
 import java.text.ParseException;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
+import org.springframework.mail.MailSender;
+import org.springframework.mail.javamail.JavaMailSender;
+import org.thymeleaf.TemplateEngine;
 
 import com.fefeu.pedidos.services.DBService;
 import com.fefeu.pedidos.services.EmailService;
@@ -16,11 +18,13 @@ import com.fefeu.pedidos.services.SmtpEmailService;
 @Profile("dev")
 public class DevConfig {
 	
-	@Autowired
-	private DBService dbService;
-	
-	@Value("${spring.jpa.hibernate.ddl-auto}")
-	private String strategy;
+	private final DBService dbService;
+	private final String strategy;
+
+	public DevConfig(DBService dbService, @Value("${spring.jpa.hibernate.ddl-auto}") String strategy) {
+		this.dbService = dbService;
+		this.strategy = strategy;
+	}
 	
 	@Bean
 	public boolean instantiateDatabase() throws ParseException {
@@ -34,8 +38,9 @@ public class DevConfig {
 	}
 	
 	@Bean
-	public EmailService emailService() {
-		return new SmtpEmailService();
+	public EmailService emailService(MailSender mailSender, JavaMailSender javaMailSender,
+			TemplateEngine templateEngine) {
+		return new SmtpEmailService(mailSender, javaMailSender, templateEngine);
 	}
 
 }

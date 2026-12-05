@@ -3,7 +3,6 @@ package com.fefeu.pedidos.services;
 import java.util.List;
 import java.util.Optional;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -24,11 +23,13 @@ import com.fefeu.pedidos.services.exceptions.ObjectNotFoundException;
 @Service
 public class ClienteService {
 	
-	@Autowired
-	private ClienteRepository repo;
-	
-	@Autowired
-	private EnderecoRepository enderecoRepository;
+	private final ClienteRepository repo;
+	private final EnderecoRepository enderecoRepository;
+
+	public ClienteService(ClienteRepository repo, EnderecoRepository enderecoRepository) {
+		this.repo = repo;
+		this.enderecoRepository = enderecoRepository;
+	}
 	
 	public Cliente find(Integer id) {
 		Optional<Cliente> obj = repo.findById(id);

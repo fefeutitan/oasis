@@ -2,10 +2,11 @@ package com.fefeu.pedidos.config;
 
 import java.text.ParseException;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
+import org.springframework.mail.javamail.JavaMailSender;
+import org.thymeleaf.TemplateEngine;
 
 import com.fefeu.pedidos.services.DBService;
 import com.fefeu.pedidos.services.EmailService;
@@ -15,8 +16,11 @@ import com.fefeu.pedidos.services.MockEmailService;
 @Profile("test")
 public class TestConfig {
 	
-	@Autowired
-	private DBService dbService;
+	private final DBService dbService;
+
+	public TestConfig(DBService dbService) {
+		this.dbService = dbService;
+	}
 	
 	@Bean
 	public boolean instantiateDatabase() throws ParseException {
@@ -25,8 +29,8 @@ public class TestConfig {
 	}
 	
 	@Bean
-	public EmailService emailService() {
-		return new MockEmailService();
+	public EmailService emailService(TemplateEngine templateEngine, JavaMailSender javaMailSender) {
+		return new MockEmailService(templateEngine, javaMailSender);
 	}
 
 }

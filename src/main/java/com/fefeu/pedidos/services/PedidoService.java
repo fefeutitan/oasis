@@ -5,7 +5,6 @@ import java.util.Optional;
 
 import jakarta.validation.Valid;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,26 +20,26 @@ import com.fefeu.pedidos.services.exceptions.ObjectNotFoundException;
 @Service
 public class PedidoService {
 	
-	@Autowired
-	private PedidoRepository repo;
-	
-	@Autowired
-	private BoletoService boletoService;
-	
-	@Autowired
-	private PagamentoRepository pagamentoRepository;
-	
-	@Autowired
-	private ProdutoService produtoService;
-	
-	@Autowired
-	private ItemPedidoRepository itemPedidoRepository;
-	
-	@Autowired
-	private ClienteService clienteService;
-	
-	@Autowired
-	private EmailService emailService;
+	private final PedidoRepository repo;
+	private final BoletoService boletoService;
+	private final PagamentoRepository pagamentoRepository;
+	private final ProdutoService produtoService;
+	private final ItemPedidoRepository itemPedidoRepository;
+	private final ClienteService clienteService;
+	private final EmailService emailService;
+
+	public PedidoService(PedidoRepository repo, BoletoService boletoService,
+			PagamentoRepository pagamentoRepository, ProdutoService produtoService,
+			ItemPedidoRepository itemPedidoRepository, ClienteService clienteService,
+			EmailService emailService) {
+		this.repo = repo;
+		this.boletoService = boletoService;
+		this.pagamentoRepository = pagamentoRepository;
+		this.produtoService = produtoService;
+		this.itemPedidoRepository = itemPedidoRepository;
+		this.clienteService = clienteService;
+		this.emailService = emailService;
+	}
 	
 	public Pedido find(Integer id) {
 		Optional<Pedido> obj = repo.findById(id);
