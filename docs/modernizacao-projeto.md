@@ -9,13 +9,13 @@
 - MySQL e H2
 - Spring Security
 - Thymeleaf e envio de e-mails
-- JWT `jjwt 0.7.0`
+- JWT/JJWT não implementado no código atual
 - Maven
 - Apenas um teste: carregamento do contexto
 
 A aplicação é um monólito REST educacional de pedidos, com uma estrutura razoável para estudo, mas tecnologicamente congelado em 2018.
 
-A documentação atual do Spring Boot exige no mínimo Java 17 para a linha moderna, e a migração do Spring Boot 3 envolve a troca de `javax.*` para `jakarta.*`. O JJWT atual também utiliza uma API e uma divisão de módulos diferentes da versão `0.7.0`.
+A documentação atual do Spring Boot exige no mínimo Java 17 para a linha moderna, e a migração do Spring Boot 3 envolve a troca de `javax.*` para `jakarta.*`. A análise original registrou a antiga referência ao JJWT; ela foi removida por não existir implementação JWT no projeto.
 
 ## Prioridade alta
 
@@ -52,7 +52,7 @@ Uma etapa intermediária pelo Spring Boot 2.7 pode ajudar a reduzir o risco, mas
 
 ### 2. Corrigir a segurança
 
-Embora exista `spring-boot-starter-security` e JJWT no `pom.xml`, não há implementação de autenticação JWT no código.
+Embora exista `spring-boot-starter-security` no `pom.xml`, não há implementação de autenticação JWT no código.
 
 Atualmente:
 
@@ -60,7 +60,7 @@ Atualmente:
 - Não há filtro JWT.
 - Não há `UserDetailsService`.
 - Não há usuários ou papéis.
-- O JJWT parece não ser utilizado.
+- Não há dependência JJWT no `pom.xml`.
 - Todas as rotas não públicas exigem autenticação, mas não há mecanismo de autenticação próprio configurado.
 - CSRF está desabilitado globalmente.
 - CORS está configurado com defaults permissivos.
@@ -70,7 +70,7 @@ Atualmente:
 - autenticação própria com JWT; ou
 - OAuth2/OIDC com um provedor externo, como Keycloak, Auth0, Cognito ou outro.
 
-Se JWT próprio for mantido, deve-se atualizar para os módulos atuais do JJWT:
+Se JWT próprio for necessário no futuro, deve-se avaliar os módulos atuais do JJWT:
 
 - `jjwt-api`
 - `jjwt-impl`

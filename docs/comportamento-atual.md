@@ -134,7 +134,7 @@ O envio do e-mail ocorre dentro do método transacional de criação do pedido. 
 - CORS usa `applyPermitDefaultValues()` para todas as rotas.
 - O frame option é desabilitado quando o perfil ativo contém `test`, para permitir o console H2.
 
-Apesar da dependência JJWT estar declarada, não foram encontrados endpoints de login, filtro JWT, `UserDetailsService` ou outra implementação própria de autenticação baseada em token.
+Não há dependência JJWT nem foram encontrados endpoints de login, filtro JWT, `UserDetailsService` ou outra implementação própria de autenticação baseada em token.
 
 ## Persistência e modelo
 
