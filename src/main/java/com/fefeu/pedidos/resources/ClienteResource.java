@@ -32,9 +32,9 @@ public class ClienteResource {
 	}
 	
 	@RequestMapping(value="/{id}", method=RequestMethod.GET)
-	public ResponseEntity<Cliente> find(@PathVariable Integer id) {
+	public ResponseEntity<ClienteDTO> find(@PathVariable Integer id) {
 		Cliente obj = service.find(id);
-		return ResponseEntity.ok(obj);
+		return ResponseEntity.ok(new ClienteDTO(obj));
 	}
 	
 	@RequestMapping(method=RequestMethod.POST)

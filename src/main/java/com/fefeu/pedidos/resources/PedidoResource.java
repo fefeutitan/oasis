@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
 import com.fefeu.pedidos.domain.Pedido;
+import com.fefeu.pedidos.dto.PedidoDTO;
 import com.fefeu.pedidos.services.PedidoService;
 
 @RestController
@@ -26,9 +27,9 @@ public class PedidoResource {
 	}
 	
 	@RequestMapping(value="/{id}", method=RequestMethod.GET)
-	public ResponseEntity<Pedido> find(@PathVariable Integer id) {
+	public ResponseEntity<PedidoDTO> find(@PathVariable Integer id) {
 		Pedido obj = service.find(id);
-		return ResponseEntity.ok(obj);
+		return ResponseEntity.ok(new PedidoDTO(obj));
 	}
 	
 	@RequestMapping(method=RequestMethod.POST)
